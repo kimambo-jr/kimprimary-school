@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Apply Now - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="relative pt-32 pb-20 gradient-hero overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4">Online Application</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Complete the form below to apply for admission at {{ site_settings.site_name|default:'Kim Primary School' }}.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-2xl p-8 md:p-12 shadow-2xl" data-aos="fade-up">
+            <form method="post" enctype="multipart/form-data" class="space-y-8">
+                {% csrf_token %}
+                
+                <div>
+                    <h3 class="text-2xl font-display font-bold text-gray-900 dark:text-white mb-6">Student Information</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name *</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name *</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Date of Birth *</label>
+                            {{ form.date_of_birth }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gender *</label>
+                            {{ form.gender }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nationality *</label>
+                            {{ form.nationality }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-dark-700 pt-8">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 dark:text-white mb-6">Parent/Guardian Information</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Parent Name *</label>
+                            {{ form.parent_name }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number *</label>
+                            {{ form.parent_phone }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email *</label>
+                            {{ form.parent_email }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Occupation</label>
+                            {{ form.parent_occupation }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-dark-700 pt-8">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 dark:text-white mb-6">Address & Previous School</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Address</label>
+                            {{ form.address }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City</label>
+                            {{ form.city }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Postal Code</label>
+                            {{ form.postal_code }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Previous School</label>
+                            {{ form.previous_school }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-dark-700 pt-8">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 dark:text-white mb-6">Medical & Special Needs</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Medical Conditions</label>
+                            {{ form.medical_conditions }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Special Needs</label>
+                            {{ form.special_needs }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-dark-700 pt-8">
+                    <h3 class="text-2xl font-display font-bold text-gray-900 dark:text-white mb-6">Documents</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Birth Certificate</label>
+                            {{ form.birth_certificate }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Previous Reports</label>
+                            {{ form.previous_reports }}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Other Documents</label>
+                            {{ form.other_documents }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-4 rounded-xl gradient-primary text-white font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 transform hover:scale-[1.02]">
+                        <i class="fas fa-paper-plane mr-2"></i>Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

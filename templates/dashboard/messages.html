@@ -1,0 +1,15 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Messages - Dashboard{% endblock %}
+{% block page_title %}Contact Messages{% endblock %}
+{% block content %}
+<div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+    <div class="space-y-4">
+        {% for msg in messages_list %}
+        <a href="{% url 'dashboard:message_detail' pk=msg.pk %}" class="flex items-center justify-between p-4 rounded-xl {% if not msg.is_read %}bg-primary/5 border-l-4 border-primary{% else %}bg-gray-50 dark:bg-dark-900{% endif %} hover:shadow transition-all">
+            <div class="flex-1 min-w-0"><h4 class="font-semibold text-gray-900 dark:text-white truncate">{% if not msg.is_read %}<span class="w-2 h-2 bg-primary rounded-full inline-block mr-2"></span>{% endif %}{{ msg.name }} - {{ msg.subject }}</h4><p class="text-sm text-gray-500 truncate">{{ msg.message|truncatewords:15 }}</p></div>
+            <span class="text-sm text-gray-400 ml-4">{{ msg.created_at|date:'d M Y' }}</span>
+        </a>
+        {% empty %}<p class="text-center py-12 text-gray-400">No messages</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Downloads - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="relative pt-32 pb-20 gradient-hero overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/90 text-sm font-medium mb-4"><i class="fas fa-download"></i> Downloads</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-4">Downloads</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Access school documents, forms, brochures, and other resources.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap justify-center gap-2 mb-12" data-aos="fade-up">
+            <a href="{% url 'public:downloads' %}" class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium transition-all">All</a>
+            {% for cat in categories %}
+            <a href="?category={{ cat }}" class="px-6 py-2 rounded-full bg-white dark:bg-dark-800 text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-white text-sm font-medium transition-all capitalize">{{ cat }}</a>
+            {% endfor %}
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for download in downloads %}
+            <div class="flex items-center gap-4 p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg hover:shadow-xl transition-all group" data-aos="fade-up">
+                <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary text-2xl flex-shrink-0"><i class="fas fa-file-pdf"></i></div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-semibold text-gray-900 dark:text-white truncate">{{ download.title }}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 capitalize">{{ download.category }}</p>
+                </div>
+                <a href="{% url 'public:download_file' slug=download.slug %}" class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-dark-900 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all group-hover:scale-110" title="Download"><i class="fas fa-download"></i></a>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 text-gray-400"><i class="fas fa-download text-4xl mb-4"></i><p>No downloads available yet.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

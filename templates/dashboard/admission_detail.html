@@ -1,0 +1,43 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}{{ admission.application_number }} - Dashboard{% endblock %}
+{% block page_title %}Admission: {{ admission.application_number }}{% endblock %}
+{% block content %}
+<div class="grid lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-bold mb-4">Student Information</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div><span class="text-gray-500">Name:</span> <span class="font-medium">{{ admission.first_name }} {{ admission.last_name }}</span></div>
+                <div><span class="text-gray-500">Date of Birth:</span> <span class="font-medium">{{ admission.date_of_birth }}</span></div>
+                <div><span class="text-gray-500">Gender:</span> <span class="font-medium">{{ admission.get_gender_display }}</span></div>
+                <div><span class="text-gray-500">Nationality:</span> <span class="font-medium">{{ admission.nationality }}</span></div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-bold mb-4">Parent Information</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div><span class="text-gray-500">Name:</span> <span class="font-medium">{{ admission.parent_name }}</span></div>
+                <div><span class="text-gray-500">Phone:</span> <span class="font-medium">{{ admission.parent_phone }}</span></div>
+                <div><span class="text-gray-500">Email:</span> <span class="font-medium">{{ admission.parent_email }}</span></div>
+            </div>
+        </div>
+        {% if admission.birth_certificate %}<div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6"><a href="{{ admission.birth_certificate.url }}" class="text-primary hover:underline" target="_blank"><i class="fas fa-file mr-2"></i>View Birth Certificate</a></div>{% endif %}
+    </div>
+    <div class="space-y-6">
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-bold mb-4">Update Status</h3>
+            <form method="post" action="{% url 'dashboard:admission_status' pk=admission.pk %}">
+                {% csrf_token %}
+                <select name="status" class="w-full px-4 py-3 rounded-xl border mb-3">
+                    {% for key, val in admission.STATUS_CHOICES %}<option value="{{ key }}" {% if admission.status == key %}selected{% endif %}>{{ val }}</option>{% endfor %}
+                </select>
+                <textarea name="remarks" rows="3" placeholder="Remarks..." class="w-full px-4 py-3 rounded-xl border mb-3">{{ admission.remarks }}</textarea>
+                <button type="submit" class="w-full py-3 rounded-xl gradient-primary text-white font-bold">Update</button>
+            </form>
+        </div>
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6 text-center">
+            <span class="inline-flex px-4 py-2 rounded-full text-sm font-semibold {% if admission.status == 'pending' %}bg-yellow-100 text-yellow-800{% elif admission.status == 'accepted' %}bg-green-100 text-green-800{% elif admission.status == 'rejected' %}bg-red-100 text-red-800{% else %}bg-blue-100 text-blue-800{% endif %}">{{ admission.get_status_display }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

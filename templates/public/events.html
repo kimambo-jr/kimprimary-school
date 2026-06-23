@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Events - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="relative pt-32 pb-20 gradient-hero overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/90 text-sm font-medium mb-4"><i class="fas fa-calendar"></i> Events</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-4">School Events</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Stay updated with our upcoming and past events.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-center gap-4 mb-12" data-aos="fade-up">
+            <a href="?filter=upcoming" class="px-6 py-3 rounded-xl {% if request.GET.filter != 'past' %}bg-primary text-white{% else %}bg-white dark:bg-dark-800 text-gray-600 dark:text-gray-400{% endif %} font-semibold transition-all hover:shadow-lg">Upcoming Events</a>
+            <a href="?filter=past" class="px-6 py-3 rounded-xl {% if request.GET.filter == 'past' %}bg-primary text-white{% else %}bg-white dark:bg-dark-800 text-gray-600 dark:text-gray-400{% endif %} font-semibold transition-all hover:shadow-lg">Past Events</a>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for event in events %}
+            <div class="bg-white dark:bg-dark-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all group" data-aos="fade-up">
+                {% if event.featured_image %}
+                <img src="{{ event.featured_image.url }}" alt="{{ event.title }}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform">
+                {% else %}
+                <div class="w-full h-48 gradient-primary flex items-center justify-center text-white text-4xl"><i class="fas fa-calendar-day"></i></div>
+                {% endif %}
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-sm text-primary mb-3">
+                        <i class="far fa-calendar"></i>
+                        <span>{{ event.start_date|date:'l, F d, Y' }}</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
+                        <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">{{ event.description|striptags|truncatewords:20 }}</p>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 dark:border-dark-700">
+                        {% if event.venue %}<span class="text-sm text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i>{{ event.venue }}</span>{% endif %}
+                        <a href="{{ event.get_absolute_url }}" class="text-primary font-semibold text-sm hover:gap-2 transition-all inline-flex items-center gap-1">Details <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 text-gray-400">
+                <i class="fas fa-calendar text-4xl mb-4"></i>
+                <p>No events found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}{{ student.get_full_name }} - Dashboard{% endblock %}
+{% block page_title %}{{ student.get_full_name }} ({{ student.admission_number }}){% endblock %}
+{% block content %}
+<div class="grid lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Student Information</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div><span class="text-gray-500">Name:</span> <span class="font-medium">{{ student.get_full_name }}</span></div>
+                <div><span class="text-gray-500">Gender:</span> <span class="font-medium">{{ student.get_gender_display }}</span></div>
+                <div><span class="text-gray-500">Date of Birth:</span> <span class="font-medium">{{ student.date_of_birth|date:'d M Y' }}</span></div>
+                <div><span class="text-gray-500">Nationality:</span> <span class="font-medium">{{ student.nationality }}</span></div>
+                <div><span class="text-gray-500">Status:</span> <span class="font-medium">{{ student.get_status_display }}</span></div>
+                <div><span class="text-gray-500">Admission Date:</span> <span class="font-medium">{{ student.admission_date|date:'d M Y' }}</span></div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Parent/Guardian</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div><span class="text-gray-500">Name:</span> <span class="font-medium">{{ student.parent_name|default:'N/A' }}</span></div>
+                <div><span class="text-gray-500">Phone:</span> <span class="font-medium">{{ student.parent_phone|default:'N/A' }}</span></div>
+                <div><span class="text-gray-500">Email:</span> <span class="font-medium">{{ student.parent_email|default:'N/A' }}</span></div>
+                <div><span class="text-gray-500">Occupation:</span> <span class="font-medium">{{ student.parent_occupation|default:'N/A' }}</span></div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Medical Information</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">{{ student.medical_info|default:'No medical information on record.' }}</p>
+        </div>
+    </div>
+    <div class="space-y-6">
+        <div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6 text-center">
+            {% if student.photo %}<img src="{{ student.photo.url }}" class="w-40 h-40 rounded-2xl object-cover mx-auto mb-4">{% else %}<div class="w-40 h-40 rounded-2xl gradient-primary mx-auto mb-4 flex items-center justify-center text-white text-5xl">{{ student.first_name|first }}{{ student.last_name|first }}</div>{% endif %}
+            <h3 class="font-bold text-gray-900 dark:text-white">{{ student.get_full_name }}</h3>
+            <p class="text-sm text-gray-500">{{ student.admission_number }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

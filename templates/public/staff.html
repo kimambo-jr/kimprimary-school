@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Staff Directory - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="relative pt-32 pb-20 gradient-hero overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/90 text-sm font-medium mb-4"><i class="fas fa-chalkboard-teacher"></i> Staff</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-4">Our Staff</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Meet our dedicated team of educators and staff members.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if departments %}
+        <div class="flex flex-wrap justify-center gap-2 mb-12" data-aos="fade-up">
+            <a href="{% url 'public:staff' %}" class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium transition-all">All</a>
+            {% for dept in departments %}
+            <a href="?department={{ dept.code }}" class="px-6 py-2 rounded-full bg-white dark:bg-dark-800 text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-white text-sm font-medium transition-all">{{ dept.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for teacher in teachers %}
+            <div class="text-center" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+                <div class="relative w-48 h-48 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg">
+                    {% if teacher.photo %}
+                    <img src="{{ teacher.photo.url }}" alt="{{ teacher.get_full_name }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div class="w-full h-full gradient-primary flex items-center justify-center text-white text-5xl">{{ teacher.first_name|make_list|first }}{{ teacher.last_name|make_list|first }}</div>
+                    {% endif %}
+                </div>
+                <h3 class="text-lg font-display font-bold text-gray-900 dark:text-white">{{ teacher.get_full_name }}</h3>
+                <p class="text-primary font-medium">{{ teacher.specialization|default:'Educator' }}</p>
+                <p class="text-gray-500 dark:text-gray-400 text-sm">{{ teacher.department.name|default:'General' }}</p>
+                <div class="mt-3 flex justify-center gap-2">
+                    {% if teacher.email %}<a href="mailto:{{ teacher.email }}" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-dark-800 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"><i class="fas fa-envelope text-xs"></i></a>{% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 text-gray-400"><i class="fas fa-users text-4xl mb-4"></i><p>No staff members found.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register - {{ event.title }} - {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="pt-32 pb-20 gradient-hero"><div class="max-w-7xl mx-auto px-4 text-center" data-aos="fade-up"><h1 class="text-4xl font-display font-extrabold text-white">Register for Event</h1><p class="text-xl text-white/80">{{ event.title }}</p></div></section>
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-xl mx-auto px-4">
+        <div class="glass-card rounded-2xl p-8 shadow-2xl" data-aos="fade-up">
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div><label class="block text-sm font-medium mb-2">Name *</label>{{ form.name }}</div>
+                <div><label class="block text-sm font-medium mb-2">Email *</label>{{ form.email }}</div>
+                <div><label class="block text-sm font-medium mb-2">Phone *</label>{{ form.phone }}</div>
+                <div><label class="block text-sm font-medium mb-2">Number of Guests</label>{{ form.number_of_guests }}</div>
+                <button type="submit" class="w-full py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition-all">Register</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

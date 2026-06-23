@@ -1,0 +1,19 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Teachers - Dashboard{% endblock %}
+{% block page_title %}Teachers Management{% endblock %}
+{% block content %}
+<div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+    <form method="get" class="flex flex-wrap gap-4 mb-6">
+        <input type="text" name="q" placeholder="Search teachers..." value="{{ request.GET.q }}" class="flex-1 min-w-[200px] px-4 py-2 rounded-xl border">
+        <button type="submit" class="px-6 py-2 rounded-xl gradient-primary text-white font-medium"><i class="fas fa-search mr-2"></i>Search</button>
+    </form>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for teacher in teachers %}
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-dark-900 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl gradient-primary flex items-center justify-center text-white font-bold text-lg flex-shrink-0">{{ teacher.first_name|first }}{{ teacher.last_name|first }}</div>
+            <div><a href="{% url 'dashboard:teacher_detail' pk=teacher.pk %}" class="font-semibold text-gray-900 dark:text-white hover:text-primary">{{ teacher.get_full_name }}</a><p class="text-sm text-gray-500">{{ teacher.department.name|default:'General' }}</p></div>
+        </div>
+        {% empty %}<p class="col-span-full text-center py-12 text-gray-400">No teachers found</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}

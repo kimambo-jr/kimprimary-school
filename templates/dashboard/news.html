@@ -1,0 +1,22 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}News - Dashboard{% endblock %}
+{% block page_title %}News Management{% endblock %}
+{% block content %}
+<div class="flex justify-end mb-6"><a href="{% url 'dashboard:news_create' %}" class="px-6 py-3 rounded-xl gradient-primary text-white font-medium hover:shadow-lg transition-all"><i class="fas fa-plus mr-2"></i>Create News</a></div>
+<div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+    <div class="space-y-4">
+        {% for article in news_list %}
+        <div class="flex items-center justify-between p-4 rounded-xl bg-gray-50 dark:bg-dark-900">
+            <div class="flex items-center gap-4">
+                {% if article.featured_image %}<img src="{{ article.featured_image.url }}" class="w-16 h-16 rounded-lg object-cover">{% endif %}
+                <div><h4 class="font-semibold text-gray-900 dark:text-white">{{ article.title }}</h4><p class="text-sm text-gray-500">{{ article.published_date|date:'M d, Y' }} | {{ article.views_count }} views</p></div>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{% url 'dashboard:news_edit' pk=article.pk %}" class="px-3 py-1 rounded-lg bg-primary/10 text-primary text-sm hover:bg-primary hover:text-white transition-all">Edit</a>
+                <a href="{% url 'dashboard:news_delete' pk=article.pk %}" class="px-3 py-1 rounded-lg bg-red-50 text-red-600 text-sm hover:bg-red-600 hover:text-white transition-all">Delete</a>
+            </div>
+        </div>
+        {% empty %}<p class="text-center py-12 text-gray-400">No news articles</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}

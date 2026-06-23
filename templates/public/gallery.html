@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="relative pt-32 pb-20 gradient-hero overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/90 text-sm font-medium mb-4"><i class="fas fa-images"></i> Gallery</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-4">Our Gallery</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Explore moments from school life, events, and activities.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if categories %}
+        <div class="flex flex-wrap justify-center gap-2 mb-12" data-aos="fade-up">
+            <a href="{% url 'public:gallery' %}" class="px-6 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-all">All</a>
+            {% for cat in categories %}
+            <a href="?category={{ cat.slug }}" class="px-6 py-2 rounded-full bg-white dark:bg-dark-800 text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-white text-sm font-medium transition-all">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {% for item in items %}
+            <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-lg hover:shadow-xl transition-all" data-aos="zoom-in">
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                    <h3 class="text-white font-semibold text-sm">{{ item.title }}</h3>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 text-gray-400">
+                <i class="fas fa-image text-4xl mb-4"></i>
+                <p>No images in gallery yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if videos %}
+<section class="py-24 bg-white dark:bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-8 text-center" data-aos="fade-up">School Videos</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for video in videos %}
+            <div class="aspect-video rounded-2xl overflow-hidden shadow-lg bg-gray-100 dark:bg-dark-800" data-aos="fade-up">
+                <iframe src="{{ video.video_url }}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

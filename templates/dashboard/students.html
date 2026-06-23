@@ -1,0 +1,36 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Students - Dashboard{% endblock %}
+{% block page_title %}Students Management{% endblock %}
+{% block content %}
+<div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+    <form method="get" class="flex flex-wrap gap-4 mb-6">
+        <input type="text" name="q" placeholder="Search students..." value="{{ request.GET.q }}" class="flex-1 min-w-[200px] px-4 py-2 rounded-xl border border-gray-200 dark:border-dark-700 bg-gray-50 dark:bg-dark-900 outline-none">
+        <select name="status" class="px-4 py-2 rounded-xl border border-gray-200 dark:border-dark-700 bg-gray-50 dark:bg-dark-900 outline-none">
+            <option value="">All Status</option>
+            <option value="active" {% if request.GET.status == 'active' %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactive</option>
+            <option value="graduated" {% if request.GET.status == 'graduated' %}selected{% endif %}>Graduated</option>
+            <option value="transferred" {% if request.GET.status == 'transferred' %}selected{% endif %}>Transferred</option>
+        </select>
+        <button type="submit" class="px-6 py-2 rounded-xl gradient-primary text-white font-medium"><i class="fas fa-search mr-2"></i>Search</button>
+    </form>
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead><tr class="border-b border-gray-200 dark:border-dark-700"><th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-400">Adm No.</th><th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-400">Name</th><th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-400">Gender</th><th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-400">Status</th><th class="text-right py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-400">Actions</th></tr></thead>
+            <tbody>
+                {% for student in students %}
+                <tr class="border-b border-gray-100 dark:border-dark-700 hover:bg-gray-50 dark:hover:bg-dark-900 transition-colors">
+                    <td class="py-3 px-4 text-sm">{{ student.admission_number }}</td>
+                    <td class="py-3 px-4"><a href="{% url 'dashboard:student_detail' pk=student.pk %}" class="font-medium text-primary hover:underline">{{ student.first_name }} {{ student.last_name }}</a></td>
+                    <td class="py-3 px-4 text-sm">{{ student.get_gender_display }}</td>
+                    <td class="py-3 px-4"><span class="px-3 py-1 rounded-full text-xs font-semibold {% if student.status == 'active' %}bg-green-100 text-green-800{% else %}bg-gray-100 text-gray-800{% endif %}">{{ student.get_status_display }}</span></td>
+                    <td class="py-3 px-4 text-right"><a href="{% url 'dashboard:student_detail' pk=student.pk %}" class="text-primary hover:underline text-sm">View</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="py-12 text-center text-gray-400">No students found</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

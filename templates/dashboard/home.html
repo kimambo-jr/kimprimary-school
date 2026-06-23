@@ -1,0 +1,36 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Dashboard - {{ site_settings.site_name }}{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500 dark:text-gray-400">Students</p><p class="text-3xl font-bold text-gray-900 dark:text-white">{{ total_students }}</p></div><div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary"><i class="fas fa-users text-xl"></i></div></div></div>
+    <div class="p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500 dark:text-gray-400">Teachers</p><p class="text-3xl font-bold text-gray-900 dark:text-white">{{ total_teachers }}</p></div><div class="w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-secondary"><i class="fas fa-chalkboard-teacher text-xl"></i></div></div></div>
+    <div class="p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500 dark:text-gray-400">Classes</p><p class="text-3xl font-bold text-gray-900 dark:text-white">{{ total_classes }}</p></div><div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-accent"><i class="fas fa-school text-xl"></i></div></div></div>
+    <div class="p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500 dark:text-gray-400">Pending Admissions</p><p class="text-3xl font-bold text-gray-900 dark:text-white">{{ pending_admissions }}</p></div><div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-500"><i class="fas fa-file-alt text-xl"></i></div></div></div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-8">
+    <div class="p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Recent Admissions</h3>
+        <div class="space-y-3">
+            {% for adm in recent_admissions %}
+            <a href="{% url 'dashboard:admission_detail' pk=adm.pk %}" class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-dark-900 transition-all">
+                <div><p class="font-medium text-gray-900 dark:text-white">{{ adm.first_name }} {{ adm.last_name }}</p><p class="text-sm text-gray-500">{{ adm.application_number }}</p></div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold {% if adm.status == 'pending' %}bg-yellow-100 text-yellow-800{% elif adm.status == 'accepted' %}bg-green-100 text-green-800{% elif adm.status == 'rejected' %}bg-red-100 text-red-800{% else %}bg-blue-100 text-blue-800{% endif %}">{{ adm.get_status_display }}</span>
+            </a>
+            {% empty %}<p class="text-gray-400 text-center py-8">No recent admissions</p>{% endfor %}
+        </div>
+    </div>
+    <div class="p-6 rounded-2xl bg-white dark:bg-dark-800 shadow-lg">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Unread Messages</h3>
+        <div class="space-y-3">
+            {% for msg in recent_messages %}
+            <a href="{% url 'dashboard:message_detail' pk=msg.pk %}" class="block p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-dark-900 transition-all">
+                <p class="font-medium text-gray-900 dark:text-white">{{ msg.name }} - {{ msg.subject }}</p>
+                <p class="text-sm text-gray-500">{{ msg.message|truncatewords:15 }}</p>
+            </a>
+            {% empty %}<p class="text-gray-400 text-center py-8">No unread messages</p>{% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

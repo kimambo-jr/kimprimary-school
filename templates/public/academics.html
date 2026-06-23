@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Academics - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="relative pt-32 pb-20 gradient-hero overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/90 text-sm font-medium mb-4">
+            <i class="fas fa-book-open"></i> Academics
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-4">Academic Excellence</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">A comprehensive curriculum designed to nurture intellectual curiosity and academic achievement.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-white dark:bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mb-4">Our Curriculum</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400">We offer a balanced curriculum that combines academic rigor with holistic development.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-800 hover:shadow-lg transition-all" data-aos="fade-up">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-2xl text-primary mb-4">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-gray-900 dark:text-white mb-3">Lower Primary (Grades 1-3)</h3>
+                <p class="text-gray-600 dark:text-gray-400">Foundational literacy, numeracy, and essential life skills through interactive learning.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-800 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-2xl text-secondary mb-4">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-gray-900 dark:text-white mb-3">Upper Primary (Grades 4-6)</h3>
+                <p class="text-gray-600 dark:text-gray-400">Advanced subjects with practical learning, critical thinking, and problem-solving skills.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-800 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-2xl text-accent mb-4">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-gray-900 dark:text-white mb-3">Junior School (Grade 7-9)</h3>
+                <p class="text-gray-600 dark:text-gray-400">Preparation for national examinations with comprehensive subject coverage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-gray-50 dark:bg-dark-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mb-4">Subjects Offered</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400">A diverse range of subjects to cater to every student's interests and abilities.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up"><i class="fas fa-calculator text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Mathematics</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="50"><i class="fas fa-book text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">English</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-language text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Kiswahili</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="150"><i class="fas fa-flask text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Science</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-globe text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Social Studies</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="250"><i class="fas fa-laptop text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Computer Science</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="300"><i class="fas fa-paint-brush text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Creative Arts</h4></div>
+            <div class="p-6 rounded-xl bg-white dark:bg-dark-800 shadow" data-aos="fade-up" data-aos-delay="350"><i class="fas fa-running text-primary text-xl mb-3"></i><h4 class="font-semibold text-gray-900 dark:text-white">Physical Education</h4></div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-white dark:bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mb-4">Our Learning Approach</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400">We believe in a holistic approach that goes beyond textbooks.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center p-6" data-aos="fade-up">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full gradient-primary flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">Hands-On Learning</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm">Practical experiments and real-world applications</p>
+            </div>
+            <div class="text-center p-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full gradient-primary flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">Group Activities</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm">Collaborative projects and peer learning</p>
+            </div>
+            <div class="text-center p-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full gradient-primary flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">Technology Integration</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm">Modern tools and digital resources</p>
+            </div>
+            <div class="text-center p-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full gradient-primary flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">Character Building</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm">Values, ethics, and leadership development</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% load static %}
+<footer class="relative bg-dark-900 dark:bg-dark-950 text-white overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <!-- School Info -->
+            <div class="space-y-6">
+                <a href="{% url 'public:home' %}" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center font-bold">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="text-xl font-display font-bold">{{ site_settings.site_name|default:'Kim Primary School' }}</span>
+                </a>
+                <p class="text-gray-400 leading-relaxed">{{ site_settings.about_us|truncatewords:30|default:'Providing quality education and nurturing young minds for a brighter future.' }}</p>
+                <div class="flex gap-3">
+                    {% if site_settings.facebook %}<a href="{{ site_settings.facebook }}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>{% endif %}
+                    {% if site_settings.twitter %}<a href="{{ site_settings.twitter }}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>{% endif %}
+                    {% if site_settings.instagram %}<a href="{{ site_settings.instagram }}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>{% endif %}
+                    {% if site_settings.youtube %}<a href="{{ site_settings.youtube }}" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>{% endif %}
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-display font-bold mb-6">Quick Links</h3>
+                <ul class="space-y-3">
+                    <li><a href="{% url 'public:about' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>About Us</a></li>
+                    <li><a href="{% url 'public:academics' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Academics</a></li>
+                    <li><a href="{% url 'public:admissions' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Admissions</a></li>
+                    <li><a href="{% url 'public:news_list' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>News & Events</a></li>
+                    <li><a href="{% url 'public:gallery' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Gallery</a></li>
+                    <li><a href="{% url 'public:downloads' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Downloads</a></li>
+                    <li><a href="{% url 'public:contact' %}" class="text-gray-400 hover:text-primary transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i>Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-lg font-display font-bold mb-6">Contact Info</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Address</p>
+                            <p class="text-gray-400 text-sm">{{ site_settings.address|default:'Nairobi, Kenya' }}</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-phone text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Phone</p>
+                            <p class="text-gray-400 text-sm">{{ site_settings.phone|default:'+254700000000' }}</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-envelope text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <p class="text-gray-400 text-sm">{{ site_settings.email|default:'info@kimprimary.sch.ke' }}</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-clock text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Working Hours</p>
+                            <p class="text-gray-400 text-sm">{{ site_settings.working_hours|default:'Mon - Fri: 7:30 AM - 4:30 PM' }}</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h3 class="text-lg font-display font-bold mb-6">Stay Updated</h3>
+                <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and news.</p>
+                <form class="space-y-3" method="post" action="#">
+                    {% csrf_token %}
+                    <div class="relative">
+                        <input type="email" placeholder="Your email address" 
+                               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 transition outline-none">
+                        <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg gradient-primary flex items-center justify-center hover:shadow-lg transition-all">
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-gray-500 text-sm">&copy; {% now 'Y' %} {{ site_settings.site_name|default:'Kim Primary School' }}. All rights reserved.</p>
+            <div class="flex gap-6 text-sm text-gray-500">
+                <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                <a href="/sitemap.xml" class="hover:text-primary transition-colors">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,16 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Downloads - Dashboard{% endblock %}
+{% block page_title %}Downloads Management{% endblock %}
+{% block content %}
+<div class="flex justify-end mb-6"><a href="{% url 'dashboard:download_upload' %}" class="px-6 py-3 rounded-xl gradient-primary text-white font-medium hover:shadow-lg transition-all"><i class="fas fa-plus mr-2"></i>Upload File</a></div>
+<div class="bg-white dark:bg-dark-800 rounded-2xl shadow-lg p-6">
+    <div class="space-y-4">
+        {% for download in downloads %}
+        <div class="flex items-center justify-between p-4 rounded-xl bg-gray-50 dark:bg-dark-900">
+            <div><h4 class="font-semibold text-gray-900 dark:text-white">{{ download.title }}</h4><p class="text-sm text-gray-500 capitalize">{{ download.category }} | {{ download.download_count }} downloads</p></div>
+            <a href="{{ download.file.url }}" class="px-3 py-1 rounded-lg bg-primary/10 text-primary text-sm hover:bg-primary hover:text-white transition-all" target="_blank">View</a>
+        </div>
+        {% empty %}<p class="text-center py-12 text-gray-400">No files uploaded</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}
